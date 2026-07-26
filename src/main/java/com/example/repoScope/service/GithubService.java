@@ -24,8 +24,6 @@ public class GithubService {
 
         while (true) {
 
-            System.out.println("Fetching page: " + page);
-
             List<GithubRepositoryDto> currentPageRepositories =
                     githubClient.getRepositories(org, page, PAGE_SIZE);
 
@@ -42,6 +40,23 @@ public class GithubService {
     }
 
     public List<GithubCollaboratorDto> getCollaborators(String owner, String repo) {
-        return githubClient.getCollaborators(owner, repo);
+        List<GithubCollaboratorDto> collaborators = new ArrayList<>();
+
+        int page = 1;
+
+        while (true) {
+            List<GithubCollaboratorDto> currentPageCollaborators =
+                    githubClient.getCollaborators(owner, repo, page, PAGE_SIZE);
+
+            collaborators.addAll(currentPageCollaborators);
+
+            if (currentPageCollaborators.size() < PAGE_SIZE) {
+                break;
+            }
+
+            page++;
+        }
+
+        return collaborators;
     }
 }
