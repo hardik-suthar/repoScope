@@ -25,6 +25,8 @@ public interface GithubClient {
     @GetMapping("/repos/{owner}/{repo}/collaborators")
     List<GithubCollaboratorDto> getCollaborators(
             @PathVariable String owner,
-            @PathVariable String repo
+            @PathVariable String repo,
+            @RequestParam int page,
+            @RequestParam("per_page") int perPage
     );
 }
