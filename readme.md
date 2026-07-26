@@ -82,7 +82,6 @@ Example:
 ```
 GET http://localhost:8080/report/octokit
 ```
-
 # Assumptions
 
 - The configured GitHub Personal Access Token has sufficient permissions to access the organisation's repositories and collaborators.
